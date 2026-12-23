@@ -11,7 +11,7 @@
 | 配置回读 | `--export-settings` | 导出 json 与 3mf 内 `Metadata/project_settings.config` **字节数相同**，字段逐一匹配 |
 | GUI | 打开 3mf | 工艺与耗材下拉框显示的名称与回读的 `print_settings_id` / `filament_settings_id` 一致 |
 
-> 前四层属文件 / 配置层，证据都在电脑里。阶段⑦真机首层附着属**物理层**，无文件可作证，其打印前核对、合格判据与待填模板见 `references/first-layer-validation.md`。
+> 四层验证都属文件 / 配置层，证据都在电脑里，可反向核验。
 
 3mf 结构核验：3mf 是 ZIP（魔数 `50,75,3,4`），PowerShell 的 `Expand-Archive` 只认 `.zip` 扩展名，需先复制成 `.zip` 再解包。完整 3mf 应含：
 
@@ -64,4 +64,4 @@ Metadata\plate_1.png / top_1.png / pick_1.png
 
 ## 收尾文档应包含
 
-七阶段链路表、每阶段验证点、关键取舍（建模路线、打印形态、支撑、复现副本）、CLI/GUI 差异、本环境的探测结论（见 `references/portability.md`）、按 `references/first-layer-validation.md` 写成的阶段⑦「待验证」章节（打印前核对、合格判据、待填模板）；未打印时不得填写实测结果。
+六阶段链路表、每阶段验证点、关键取舍（建模路线、打印形态、支撑、复现副本）、CLI/GUI 差异、本环境的探测结论（见 `references/portability.md`）。
