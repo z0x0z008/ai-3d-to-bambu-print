@@ -49,11 +49,12 @@
 
 ## 本次更新
 
-- 新增 `references/orientation-and-support-cost.md`：把「朝向 / 尺寸 → 支撑成本」从穷举试错变成有判据的流程，含 60mm 四朝向实测表与三类指标口径
+- 新增 `references/orientation-and-support-cost.md`：把「朝向 / 尺寸 → 支撑成本」从穷举试错变成有判据的流程，含候选朝向试切方法、三类比较口径与待填对比表模板
 - `SKILL.md` 决策树增加三条分支：悬垂警告开 `tree(auto)` 仍不消失、支撑占比高或换摆放、推演只筛候选；③④ 核验点补朝向集合与试切证据；收尾补「主交付版本变更时更新有效版本索引并重新确认首层观察项」
 - `bambu-studio-cli.md` 参数表补 `--rotate-x/-y/--rotate/--scale`，结果判定补 `Unsupported overhangs` 分支与 `feature_type_times.Support` 口径
 - 前端触发描述（frontmatter）未改动
 - 移除真机首层附着阶段及对应参考文档，工作流回到六阶段；交付止于文件 / 配置层可核验证据
+- 通用化：移除参考文档里特定模型的实测数值，改由使用者按自身切片产物填写模板；技能包不含任何具体项目的案例数据
 
 ## 边界
 
