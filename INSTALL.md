@@ -2,7 +2,7 @@
 
 ## 这是什么
 
-一份技能包：把参考图 / 照片变成可上机 3D 打印的文件（AI 图生 3D → 实尺寸网格 → 切片出工程文件与 gcode → 几何 / 切片 / 配置回读 / GUI 四层验证 → 真机首层附着判据）。主流程与具体平台、切片器、运行时解耦，各后端可替换。
+一份技能包：把参考图 / 照片变成可上机 3D 打印的文件（AI 图生 3D → 实尺寸网格 → 切片出工程文件与 gcode → 几何 / 切片 / 配置回读 / GUI 四层验证）。主流程与具体平台、切片器、运行时解耦，各后端可替换。
 
 ## 安装
 
@@ -17,8 +17,7 @@
     ├── cloud-3d-generation.md
     ├── bambu-studio-cli.md
     ├── verification-and-pitfalls.md
-    ├── orientation-and-support-cost.md
-    └── first-layer-validation.md
+    └── orientation-and-support-cost.md
 ```
 
 两个可选层级：
@@ -56,4 +55,3 @@
 
 - 要求多色 AMS 分件、免胶快拆、卡扣装配 → 参数化建模路线；AI 生成的是单一网格，没有零件与装配接口
 - 要求纯本地、不上传任何图片 → 图生 3D 通常在云端，只能改本地建模
-- 阶段⑦真机首层附着属物理层，无文件可作证；按 `references/first-layer-validation.md` 写判据与待填模板，未打印时不要填写实测结果
