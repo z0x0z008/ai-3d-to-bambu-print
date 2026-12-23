@@ -17,6 +17,7 @@
     ├── cloud-3d-generation.md
     ├── bambu-studio-cli.md
     ├── verification-and-pitfalls.md
+    ├── orientation-and-support-cost.md
     └── first-layer-validation.md
 ```
 
