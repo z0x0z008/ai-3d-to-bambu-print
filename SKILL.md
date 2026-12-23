@@ -1,6 +1,6 @@
 ---
 name: ai-3d-to-bambu-print
-description: 端到端把图片/参考图变成可上机 3D 打印的文件：AI 图生 3D → 实尺寸网格 → 切片出工程文件与 gcode → 几何/切片/配置回读/GUI 四层验证 → 真机首层附着判据。Use when the user wants to turn reference images or a photo into a 3D-printed figurine or model, needs a sliced project with gcode for their printer, or asks to reproduce, verify, or troubleshoot an image-to-3D-print pipeline. 主流程为「云端 AI 网格 + 单色整体打印」，各后端可替换（Bambu Studio CLI 为已验证参考实现）。与参数化分色拆件路线（image-to-printable-kit）互补。
+description: 端到端把图片/参考图变成可上机 3D 打印的文件：AI 图生 3D → 实尺寸网格 → 切片出工程文件与 gcode → 几何/切片/配置回读/GUI 四层验证。Use when the user wants to turn reference images or a photo into a 3D-printed figurine or model, needs a sliced project with gcode for their printer, or asks to reproduce, verify, or troubleshoot an image-to-3D-print pipeline. 主流程为「云端 AI 网格 + 单色整体打印」，各后端可替换（Bambu Studio CLI 为已验证参考实现）。与参数化分色拆件路线（image-to-printable-kit）互补。
 agent_created: true
 ---
 
@@ -60,7 +60,7 @@ agent_created: true
 | 用公式推演尺寸或朝向的收益 | 推演只筛候选，不作结论；工艺参数是绝对量、不随模型缩放，结论必须落到实测切片产物 |
 | 环境无 CLI 或运行时受限 | 用 GUI 切片，或按 `references/portability.md` 换后端；不要卡死在单一调用方式 |
 
-## 七阶段工作流
+## 六阶段工作流
 
 | 阶段 | 关键动作 | 核验点 |
 |---|---|---|
@@ -70,7 +70,6 @@ agent_created: true
 | ④ 切片烘焙 | 先对候选朝向逐一试切比较支撑成本，再对选定朝向正式重切；定位机型 / 工艺 / 耗材预设，补齐 CLI 必需字段，切出工程文件 + gcode | 切片结果文件显示成功、返回码 0、无警告；保留各候选的「朝向与支撑成本比较」证据 |
 | ⑤ 配置回读 | 从工程文件反向读出配置，核对预设标识与参数 | 导出配置与工程内配置文件等大且字段匹配 |
 | ⑥ GUI 复核 | 用对应切片器打开工程文件，确认工艺 / 耗材下拉框与回读一致 | 窗口标题、Responding、下拉框显示 |
-| ⑦ 真机首层附着（**待验证**） | 上机打印，观察首层 | 前六层均为文件 / 配置层，本层是唯一无法在电脑上验证的环节；按 `references/first-layer-validation.md` 写判据与待填模板，不编造实测数据 |
 
 > 参考实现（Bambu Studio CLI）：③ 用 `--info`，④ 用 `--slice 0` + `--export-3mf <纯文件名>` + `--outputdir`，⑤ 用 `--export-settings` + `--info`。其它后端按 `references/portability.md` 找等价命令。
 
@@ -81,12 +80,11 @@ agent_created: true
 - `references/bambu-studio-cli.md` — 已验证切片后端：预设定位与补齐、CLI 参数、CLI/GUI 差异、GUI 退出自动保存防护
 - `references/verification-and-pitfalls.md` — 四层文件 / 配置验证清单、错误定位表、实测环境限制
 - `references/orientation-and-support-cost.md` — 朝向与支撑成本优化：触发条件、CLI 变换参数、三类比较口径、选择规则、首层代价复核
-- `references/first-layer-validation.md` — 阶段⑦真机首层附着的打印前核对、合格判据、待填模板与回填规则
 
 ## 交付物清单
 
-实尺寸 STL、工程文件（如 `.3mf`，内嵌模型 / 配置 / gcode / 预览图）、独立 gcode、切片结果文件、配置回读凭证、带贴图预览、README（含七阶段链路与验证闭环）。做过朝向优化时另交候选朝向对比证据与选择理由。保留补齐后的预设副本以保证可复现，不改动用户原预设。
+实尺寸 STL、工程文件（如 `.3mf`，内嵌模型 / 配置 / gcode / 预览图）、独立 gcode、切片结果文件、配置回读凭证、带贴图预览、README（含六阶段链路与验证闭环）。做过朝向优化时另交候选朝向对比证据与选择理由。保留补齐后的预设副本以保证可复现，不改动用户原预设。
 
 ## 收尾
 
-把七阶段链路、关键取舍、环境限制写进交付文档；阶段⑦按 `references/first-layer-validation.md` 写成「待验证」章节（判据 + 待填模板），打印后回填。若主交付版本因朝向 / 尺寸优化而改变，更新「当前有效交付」索引并重绑阶段⑦判据——旧版本的风险接受、打印前核对表与首层分析结论均失效。清理中间产物前先获用户同意。移植到新环境时，把探测结论补进 `references/portability.md`，**不要把某台机器的实测限制写进主流程或决策树**。
+把六阶段链路、关键取舍、环境限制写进交付文档。若主交付版本因朝向 / 尺寸优化而改变，更新「当前有效交付」索引并重新确认首层观察项——旧版本的风险接受与首层分析结论均失效。清理中间产物前先获用户同意。移植到新环境时，把探测结论补进 `references/portability.md`，**不要把某台机器的实测限制写进主流程或决策树**。
