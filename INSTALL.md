@@ -50,10 +50,11 @@
 3. 工艺 / 耗材预设能被 CLI 加载（不报 invalid / not compatible）
 4. 能导出工程文件并确认内嵌 gcode 与配置齐全
 5. 能从工程文件回读配置，与导出命令结果一致
+6. 能读出 bbox 与面数，与已知尺寸核对单位并判断面数是否在本机上界内
 
 ## 使用边界
 
 - 要求多色 AMS 分件、免胶快拆、卡扣装配 → 参数化建模路线；AI 生成的是单一网格，没有零件与装配接口
 - 要求纯本地、不上传任何图片 → 图生 3D 通常在云端，只能改本地建模
 - 尺寸以打印质量为前提、朝向以支撑耗材最少为标准；两者都须落到实测切片产物，见 `references/orientation-and-support-cost.md`
-- 四层文件 / 配置验证全绿 ≠ 打印成功：还须核对挤出路径、薄壁与底面、支撑根部贴板与展示面落点等否决式证据，见 `references/verification-and-pitfalls.md`
+- 四层文件 / 配置验证全绿 ≠ 打印成功：还须核对输入图可打印性、面数与单位、薄壁与底面、挤出路径、支撑根部贴板与展示面落点等否决式证据，源头不合格回 ①② 重做，见 `references/cloud-3d-generation.md` 与 `references/verification-and-pitfalls.md`
