@@ -78,6 +78,10 @@ $out      = "<workdir>\<输出目录>"                  # 用新目录，避免�
 
 gcode 头部 `CONFIG_BLOCK` 可直接核对 `printer_settings_id` / `print_settings_id` / `filament_settings_id` / `enable_support` / `support_type` 等。
 
+**挤出路径核对（配置回读一致 ≠ 实际按配置挤出）**：按 `; FEATURE: <名称>` 分段累加段内 `G0`/`G1` 的 `E` 值，与 `CONFIG_BLOCK` 的 `wall_loops` / `sparse_infill_density` / `enable_support` 交叉核对（只有外壁无内壁、填充挤出接近 0、封闭内腔出现 Support 走线均为异常）。特征名与阈值以本机产物为准，详细判据与修法见 `references/verification-and-pitfalls.md`。
+
+`--export-png 1` 给的是盘面合成俯视图，用于判断占位与支撑布局，**不能替代 GUI Preview 逐层检查薄壁细节**。
+
 ## 用 GUI 打开工程
 
 用户要求"用 Bambu Studio 打开"时：
