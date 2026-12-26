@@ -62,7 +62,7 @@ $out      = "<workdir>\<输出目录>"                  # 用新目录，避免�
 | `--load-settings` / `--load-filaments` | 加载 process/machine 与耗材预设，多个用分号 |
 | `--ensure-on-bed` | 模型部分低于平台时抬升 |
 | `--rotate-x` / `--rotate-y` / `--rotate` | 导入时绕 X / Y / Z 轴旋转；±90 得到躺姿候选，配合朝向优化使用 |
-| `--scale <factor>` | 等比缩放模型 |
+| `--scale <factor>` | 等比缩放模型；缩小后须复核质量门槛（细节可分辨尺度、壁圈数、`warning_message`），别只为省耗材压尺寸 |
 | `--no-check` | 跳过有效性检查 |
 
 ## 切片结果判定
@@ -72,7 +72,7 @@ $out      = "<workdir>\<输出目录>"                  # 用新目录，避免�
 - `error_string: "Success"`、`return_code: 0` → 成功
 - `warning_message` 含 `floating regions` → 开树状支撑重切，直到警告为空
 - `warning_message` 含 `Unsupported overhangs ... could not get support` 且 `tree(auto)` 已开 → 改走尺寸 / 朝向优化，见 `references/orientation-and-support-cost.md`
-- `sparse_infill_density` / `wall_loops` / `layer_height` → 确认目标工艺真的生效
+- `sparse_infill_density` / `wall_loops` / `layer_height` → 确认目标工艺真的生效；缩小尺寸后重点核 `wall_loops` 在细长截面是否仍排得下（质量门槛）
 - `sliced_plates[0].objects[0].bbox` → 含支撑/skirt 的实际占用，核对是否在平台内
 - `sliced_plates[0].feature_type_times.Support` → 支撑打印时间（秒），同批次候选相对比较；gcode 中 `; FEATURE: Support` 段累加 E 值可作支撑挤出量代理，但与头部 `total filament length` 有系数差，只用于排序。`filament_density = 0` 时 `used_g = 0.00`，不要拿克数当指标
 
