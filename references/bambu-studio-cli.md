@@ -73,7 +73,7 @@ $out      = "<workdir>\<输出目录>"                  # 用新目录，避免�
 - `warning_message` 含 `floating regions` → 开树状支撑重切，直到警告为空
 - `warning_message` 含 `Unsupported overhangs ... could not get support` 且 `tree(auto)` 已开 → 改走尺寸 / 朝向优化，见 `references/orientation-and-support-cost.md`
 - `sparse_infill_density` / `wall_loops` / `layer_height` → 确认目标工艺真的生效；缩小尺寸后重点核 `wall_loops` 在细长截面是否仍排得下（质量门槛）
-- `sliced_plates[0].objects[0].bbox` → 含支撑/skirt 的实际占用，核对是否在 `printable_area` 可用区域内，并据此复核平台占位比与单位量级
+- `sliced_plates[0].objects[0].bbox` → 阶段 ④ 复核含支撑/skirt 的实际占用，核对是否在 `printable_area` 扣安全余量后的可用区域内（超界即否决该朝向候选，回退尺寸或换朝向重切），并据此复核平台占位比与单位量级；阶段 ③ 只按裸模型 bbox 估占位
 - `sliced_plates[0].feature_type_times.Support` → 支撑打印时间（秒），同批次候选相对比较；gcode 中 `; FEATURE: Support` 段累加 E 值可作支撑挤出量代理，但与头部 `total filament length` 有系数差，只用于排序。`filament_density = 0` 时 `used_g = 0.00`，不要拿克数当指标
 
 gcode 头部 `CONFIG_BLOCK` 可直接核对 `printer_settings_id` / `print_settings_id` / `filament_settings_id` / `enable_support` / `support_type` 等。
