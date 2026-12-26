@@ -6,7 +6,7 @@
 
 | 层 | 手段 | 期望证据 |
 |---|---|---|
-| 几何 | `--info` 对 STL / 3mf | `manifold = yes`、单零件、面数、尺寸、0 NaN；归一化网格已缩放到实尺寸且 Z 贴地 |
+| 几何 | `--info` 对 STL / 3mf | `manifold = yes`、单零件、面数、尺寸、0 NaN；归一化网格已缩放到实尺寸且 Z 贴地；尺寸满足质量门槛（细节可分辨尺度、壁圈数排得下、无新增警告） |
 | 切片 | `result.json` + gcode 头 | `Success`/rc=0/无警告；`CONFIG_BLOCK` 里的预设标识与层高/壁/填充/支撑一致 |
 | 配置回读 | `--export-settings` | 导出 json 与 3mf 内 `Metadata/project_settings.config` **字节数相同**，字段逐一匹配 |
 | GUI | 打开 3mf | 工艺与耗材下拉框显示的名称与回读的 `print_settings_id` / `filament_settings_id` 一致 |
@@ -39,6 +39,7 @@ Metadata\plate_1.png / top_1.png / pick_1.png
 | `Unable to open the file ...3mf.tmp` | `--export-3mf` 传了绝对路径 |
 | `floating regions` 警告 | 没开支撑；开 `tree(auto)` 后重切 |
 | 模型导入后只有 1mm | 归一化网格未缩放到实尺寸 |
+| 缩小后细节糊掉 / 壁圈排不下 / 新增悬垂警告 | 尺寸低于质量门槛，回退上一档尺寸；别靠改工艺参数补救，见 `orientation-and-support-cost.md` |
 | 耗材重量显示 0.00g | 耗材预设未写密度（继承链），一般不影响挤出量按体积计算 |
 | GUI 进程启动后消失 | 子进程被沙箱回收，改前台阻塞调用 |
 | 3mf 体积骤减、能打开但无切片结果 | GUI 退出时自动保存剥离了 `Metadata/plate_1.gcode`；解包核对，必要时按原参数重切到新目录 |
