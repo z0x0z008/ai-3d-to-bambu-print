@@ -56,4 +56,4 @@
 - 要求多色 AMS 分件、免胶快拆、卡扣装配 → 参数化建模路线；AI 生成的是单一网格，没有零件与装配接口
 - 要求纯本地、不上传任何图片 → 图生 3D 通常在云端，只能改本地建模
 - 尺寸以打印质量为前提、朝向以支撑耗材最少为标准；两者都须落到实测切片产物，见 `references/orientation-and-support-cost.md`
-- 四层文件 / 配置验证全绿 ≠ 打印成功：还须核对 gcode 实际挤出路径与逐层 Preview 细节，见 `references/verification-and-pitfalls.md`
+- 四层文件 / 配置验证全绿 ≠ 打印成功：还须核对挤出路径、薄壁与底面、支撑根部贴板与展示面落点等否决式证据，见 `references/verification-and-pitfalls.md`
