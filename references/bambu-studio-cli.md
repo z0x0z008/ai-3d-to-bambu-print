@@ -61,8 +61,8 @@ $out      = "<workdir>\<输出目录>"                  # 用新目录，避免�
 | `--export-png 1` | 从 3mf 导出盘面预览图 |
 | `--load-settings` / `--load-filaments` | 加载 process/machine 与耗材预设，多个用分号 |
 | `--ensure-on-bed` | 模型部分低于平台时抬升 |
-| `--rotate-x` / `--rotate-y` / `--rotate` | 导入时绕 X / Y / Z 轴旋转；±90 得到躺姿候选，配合朝向优化使用 |
-| `--scale <factor>` | 等比缩放模型；缩小后须复核质量门槛（细节可分辨尺度、壁圈数、`warning_message`），别只为省耗材压尺寸 |
+| `--rotate-x` / `--rotate-y` / `--rotate` | 导入时绕 X / Y / Z 轴旋转；±90 得躺姿、25–30° 得倾斜候选、绕 Z 旋转做对角摆放，配合朝向优化使用 |
+| `--scale <factor>` | 等比缩放模型；缩小后须复核质量门槛（最薄处下界、关键细节逐层存在、首层本体铺满、壁圈数、`warning_message`），别只为省耗材压尺寸 |
 | `--no-check` | 跳过有效性检查 |
 
 ## 切片结果判定
@@ -78,7 +78,7 @@ $out      = "<workdir>\<输出目录>"                  # 用新目录，避免�
 
 gcode 头部 `CONFIG_BLOCK` 可直接核对 `printer_settings_id` / `print_settings_id` / `filament_settings_id` / `enable_support` / `support_type` 等。
 
-**挤出路径核对（配置回读一致 ≠ 实际按配置挤出）**：按 `; FEATURE: <名称>` 分段累加段内 `G0`/`G1` 的 `E` 值，与 `CONFIG_BLOCK` 的 `wall_loops` / `sparse_infill_density` / `enable_support` 交叉核对（只有外壁无内壁、填充挤出接近 0、封闭内腔出现 Support 走线均为异常）。特征名与阈值以本机产物为准，详细判据与修法见 `references/verification-and-pitfalls.md`。
+**挤出路径核对（配置回读一致 ≠ 实际按配置挤出）**：按 `; FEATURE: <名称>` 分段累加段内 `G0`/`G1` 的 `E` 值，与 `CONFIG_BLOCK` 的 `wall_loops` / `sparse_infill_density` / `enable_support` 交叉核对（只有外壁无内壁、填充挤出接近 0、封闭内腔出现 Support 走线均为异常）。同一分段还可统计首层模型本体覆盖范围、以及首层 Support 段根部走线的 X / Y 分布（核对重心覆盖与单侧偏载）。特征名与阈值以本机产物为准，详细判据与修法见 `references/verification-and-pitfalls.md`。
 
 `--export-png 1` 给的是盘面合成俯视图，用于判断占位与支撑布局，**不能替代 GUI Preview 逐层检查薄壁细节**。
 
